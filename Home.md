@@ -3,7 +3,7 @@ Install anaconda on Windows
 
 https://www.continuum.io/downloads
 
-conda create -n TensorFlow pathon=3.5
+conda create -n TensorFlow python=3.5
 
 
 pip3 --cert d:\****.crt --proxy https://***.***.***.***:*** install tensorflow-gpu

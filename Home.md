@@ -21,7 +21,8 @@ Install PyQt5
 
 (4) 'pip install PyQt5-tools' 입력
 
-
+>> 예제로 배우는 Python 프로그래밍
+https://opentutorials.org/module/544
 
 
 Install anaconda on Windows

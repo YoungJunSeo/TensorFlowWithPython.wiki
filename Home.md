@@ -28,6 +28,10 @@ C:\Users\%USERNAME%\AppData\Local\Programs\Python\Python35-32\Lib\site-packages
 https://opentutorials.org/module/544
 
 
+Install Pycham   >>> 
+https://wikidocs.net/3522
+
+
 Install anaconda on Windows
 
 https://www.continuum.io/downloads

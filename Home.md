@@ -1,4 +1,8 @@
 
+Cuda toolkit 8.0
+https://developer.nvidia.com/cuda-80-ga2-download-archive
+
+
 Install anaconda on Windows
 
 https://www.continuum.io/downloads

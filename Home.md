@@ -21,6 +21,9 @@ Install PyQt5
 
 (4) 'pip install PyQt5-tools' 입력
 
+C:\Users\%USERNAME%\AppData\Local\Programs\Python\Python35-32\Lib\site-packages
+경로에 들어가면 desinger.exe 파일이 있다.
+
 >> 예제로 배우는 Python 프로그래밍
 https://opentutorials.org/module/544
 

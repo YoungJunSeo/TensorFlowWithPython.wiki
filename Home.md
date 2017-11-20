@@ -14,9 +14,13 @@ pip3 install tensorflow-gpu
 Install PyQt5
 
 (1) 윈도우 커맨드 창을 켠다
+
 (2) 'cd C:\Users\사용자명\AppData\Local\Programs\Python\Python36\Scripts'를 입력한다.
+
 (3) 'pip install PyQt5' 입력
+
 (4) 'pip install PyQt5-tools' 입력
+
 
 
 

@@ -30,6 +30,6 @@ conda install tensorflow-gpu
 Install Python on Windows
 
 
-Install PyQt4
+Install PyQt5
 
 https://www.riverbankcomputing.com/software/pyqt/download

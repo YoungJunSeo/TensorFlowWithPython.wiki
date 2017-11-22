@@ -67,3 +67,7 @@ https://developer.nvidia.com/cudnn
 >> youtube 
 https://youtu.be/BS6O0zOGX4E
 
+
+https://www.coursera.org/learn/machine-learning
+
+http://holehouse.org/mlclass/

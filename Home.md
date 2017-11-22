@@ -55,6 +55,8 @@ Install PyQt5
 
 https://www.riverbankcomputing.com/software/pyqt/download
 
+pip3 install pyqt5
+
 
 Install cuda toolkit version 8
 

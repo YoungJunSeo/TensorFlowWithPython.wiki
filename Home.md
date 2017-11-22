@@ -54,3 +54,12 @@ Install Python on Windows
 Install PyQt5
 
 https://www.riverbankcomputing.com/software/pyqt/download
+
+
+Install cuda toolkit version 8
+
+
+and cuDDN install
+
+https://developer.nvidia.com/cudnn
+

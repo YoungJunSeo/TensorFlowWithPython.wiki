@@ -65,8 +65,10 @@ https://developer.nvidia.com/cudnn
 
 
 >> youtube 
+
 https://youtu.be/BS6O0zOGX4E
 
+>> github.com/hunkim/DeepLearingZeroToAll//
 
 https://www.coursera.org/learn/machine-learning
 

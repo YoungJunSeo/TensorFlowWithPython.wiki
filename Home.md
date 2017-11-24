@@ -70,7 +70,7 @@ https://developer.nvidia.com/cudnn
 
 https://youtu.be/BS6O0zOGX4E
 
->> github.com/hunkim/DeepLearingZeroToAll//
+>>https://github.com/hunkim/DeepLearningZeroToAll
 
 https://www.coursera.org/learn/machine-learning
 

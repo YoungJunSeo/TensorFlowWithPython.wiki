@@ -1,6 +1,7 @@
 Study
 https://www.mindmeister.com/ko/812276967/_
 
+https://youtu.be/OQQ-W_63UgQ
 
 Cuda toolkit 8.0
 

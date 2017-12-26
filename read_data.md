@@ -1,22 +1,41 @@
+import tensorflow as tf
 import numpy as np
+tf.set_random_seed(777)  # for reproducibility
 
-data_buff = []
-data_buff_float = []
+xy = np.loadtxt("C:\\Users\sec\PycharmProjects\MNIST\data.csv", delimiter=',', dtype=np.float32)
+x_data = xy[:, 0:20]
+y_data = xy[:, 20:21]
 
-volume_data = []
-x_data = []
-y_data = []
+# Make sure the shape and data are OK
+print(x_data.shape, x_data, len(x_data))
+print(y_data.shape, y_data)
 
-with open("C:\\Users\sec\PycharmProjects\MNIST\data\data.csv",'r') as f:
-    data_line = f.readlines()
+# placeholders for a tensor that will be always fed.
+X = tf.placeholder(tf.float32, shape=[None, 20])
+Y = tf.placeholder(tf.float32, shape=[None, 1])
 
-for line in data_line:
-    data_buff =  np.asarray(line.split(','), dtype= np.float32)
+W = tf.Variable(tf.random_normal([20, 1]), name='weight')
+b = tf.Variable(tf.random_normal([1]), name='bias')
 
-    volume_data = data_buff[0:20]
-    x_data = data_buff[20:21]
-    y_data = data_buff[21:22]
+# Hypothesis
+hypothesis = tf.matmul(X, W) + b
 
-    print(volume_data)
-    print(x_data)
-    print(y_data)
+# Simplified cost/loss function
+cost = tf.reduce_mean(tf.square(hypothesis - Y))
+
+# Minimize
+optimizer = tf.train.GradientDescentOptimizer(learning_rate=1e-5)
+train = optimizer.minimize(cost)
+
+# Launch the graph in a session.
+sess = tf.Session()
+# Initializes global variables in the graph.
+sess.run(tf.global_variables_initializer())
+
+for step in range(2001):
+    cost_val, hy_val, _ = sess.run(
+        [cost, hypothesis, train], feed_dict={X: x_data, Y: y_data})
+    if step % 10 == 0:
+        print(step, "Cost: ", cost_val, "\nPrediction:\n", hy_val)
+
+

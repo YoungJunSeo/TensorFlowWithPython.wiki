@@ -30,11 +30,11 @@ W1 = tf.Variable(tf.random_normal([10, 30]), name='weight1')
 b1 = tf.Variable(tf.random_normal([30]), name='bias1')
 layer1 = tf.sigmoid(tf.matmul(X, W1) + b1)
 
-W2 = tf.Variable(tf.random_normal([30, 120]), name='weight2')
-b2 = tf.Variable(tf.random_normal([120]), name='bias2')
+W2 = tf.Variable(tf.random_normal([30, 240]), name='weight2')
+b2 = tf.Variable(tf.random_normal([240]), name='bias2')
 layer2 = tf.sigmoid(tf.matmul(layer1, W2) + b2)
 
-W3 = tf.Variable(tf.random_normal([120, 30]), name='weight3')
+W3 = tf.Variable(tf.random_normal([240, 30]), name='weight3')
 b3 = tf.Variable(tf.random_normal([30]), name='bias3')
 layer3 = tf.sigmoid(tf.matmul(layer2, W3) + b3)
 
@@ -59,7 +59,7 @@ with tf.Session() as sess:
     sess.run(tf.global_variables_initializer())
 
 
-    for step in range(1000):
+    for step in range(10000):
         sess.run(optimizer, feed_dict={X: x_data, Y: y_data})
         if step % 10 == 0:
             loss, acc = sess.run([cost, accuracy], feed_dict={X: x_data, Y: y_data})

@@ -36,7 +36,7 @@ Install Pycham   >>>
 https://wikidocs.net/3522
 
 
-Install anaconda on Windows
+Install anaconda on Windows   >>>  have to 32bit python
 
 https://www.continuum.io/downloads
 

@@ -1,4 +1,10 @@
+Gym
+
+http://ishuca.tistory.com/390?category=669345
+
 Study
+
+
 https://keon.io/deep-q-learning/
 
 https://www.mindmeister.com/ko/812276967/_

@@ -92,4 +92,22 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
+import pandas as pd
+import numpy as np
+import os
+import pickle
+
+
+df = pd.DataFrame(np.random.randn(10, 4), columns=list('ABCD')) # random df
+
+# Using HDFStore
+store = pd.HDFStore('store.h5')
+store['coin'] = df  # save it
+
+store.close()
+
+
+df_read = pd.read_hdf('store.h5', 'coin')
+
+print(df_read)
 

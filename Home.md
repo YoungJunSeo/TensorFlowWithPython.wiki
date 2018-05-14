@@ -96,8 +96,6 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
-
-# 장애물 회피 게임 즉, 자율주행차:-D 게임을 구현합니다.
 import numpy as np
 import pandas as pd
 import random
@@ -112,23 +110,36 @@ class Game:
         self.size = size
         self.gameover = False
         self.data_width = 23
-        self.data_height = 10
+        self.data_height = 5
         self.now_data = 0
         self.len_data = len(df)
+        self.data_now = pd.DataFrame()
         self.data_form = pd.DataFrame()
         self.data_form = pd.concat([self.data_form, df])
+        self.position = 1
+        self.now_cost = 99
+
+        #self.cost_df = pd.DataFrame(np.full((self.data_height, 1), 0), columns=['cost'])
+        self.cost_value = []
+
+        for i in range(self.data_height):
+            self.cost_value.append(0)
 
 
 
-    def _get_state(self, start):
-        state = np.zeros((self.data_width, self.data_height))
-        state_now = pd.DataFrame(np.zeros((self.data_height, 1)))
-        state_L = self.data_form.iloc[start: start + self.data_height, 3:14]
-        state_R = self.data_form.iloc[start: start + self.data_height, 14:25]
 
-        state = pd.concat([state_L, state_now, state_R],axis = 1)
+    def _get_state(self, start, cost_df):
 
-        print(state)
+
+        #state_L = self.data_form.iloc[start: start + self.data_height, 3:14]
+        #state_R = self.data_form.iloc[start: start + self.data_height, 14:25]
+
+        state_L = self.data_form.iloc[start: start + self.data_height, 12:14]
+        state_R = self.data_form.iloc[start: start + self.data_height, 14:16]
+
+        state = pd.concat([state_L, cost_df, state_R],axis = 1)
+
+        #print(state)
         return state
 
 
@@ -137,11 +148,38 @@ class Game:
 
     def step(self, action):
 
-        if(action == 2) :
+        if(action == 0) :
+            self.now_cost = 0
+
+        elif(action == 1) :
+            self.gameover = False
+
+        elif(action == 2) :
             self.gameover = True
+
 
         reward = 0
         start = 0
 
 
-        return self._get_state(start), reward, self.gameover
+
+
+        state_L = self.data_form.iloc[start: start + self.data_height, 12:14]
+        state_R = self.data_form.iloc[start: start + self.data_height, 14:16]
+
+
+#        for i in range(self.data_height):
+ #           if(action == 0):
+
+        # state, action, reward, next_state, done 을 메모리에 저장
+       #self.cost_df.append(1)
+
+        # 메모리에 50000개 이상의 값이 들어가면 가장 먼저 들어간 것부터 삭제
+        #if len(self.cost_df) > self.data_height:
+         #   del self.cost_df[0]
+
+
+        state = pd.concat([state_L, pd.DataFrame(self.cost_value, columns=['cost']), state_R],axis = 1)
+
+
+        return state, reward, self.gameover

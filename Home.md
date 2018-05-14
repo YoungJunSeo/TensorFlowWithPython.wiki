@@ -97,3 +97,51 @@ http://holehouse.org/mlclass/
 
 >>>>>>>>>>
 
+# 장애물 회피 게임 즉, 자율주행차:-D 게임을 구현합니다.
+import numpy as np
+import pandas as pd
+import random
+
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+
+class Game:
+    def __init__(self, df, size):
+        self.df = df
+        self.size = size
+        self.gameover = False
+        self.data_width = 23
+        self.data_height = 10
+        self.now_data = 0
+        self.len_data = len(df)
+        self.data_form = pd.DataFrame()
+        self.data_form = pd.concat([self.data_form, df])
+
+
+
+    def _get_state(self, start):
+        state = np.zeros((self.data_width, self.data_height))
+        state_now = pd.DataFrame(np.zeros((self.data_height, 1)))
+        state_L = self.data_form.iloc[start: start + self.data_height, 3:14]
+        state_R = self.data_form.iloc[start: start + self.data_height, 14:25]
+
+        state = pd.concat([state_L, state_now, state_R],axis = 1)
+
+        print(state)
+        return state
+
+
+
+
+
+    def step(self, action):
+
+        if(action == 2) :
+            self.gameover = True
+
+        reward = 0
+        start = 0
+
+
+        return self._get_state(start), reward, self.gameover

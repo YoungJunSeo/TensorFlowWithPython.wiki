@@ -111,6 +111,7 @@ class Game:
         self.gameover = False
         self.data_width = 23
         self.data_height = 5
+        self.start_point = 0
         self.now_data = 0
         self.len_data = len(df)
         self.data_now = pd.DataFrame()
@@ -121,10 +122,16 @@ class Game:
 
         #self.cost_df = pd.DataFrame(np.full((self.data_height, 1), 0), columns=['cost'])
         self.cost_value = []
+        self._reset_cost_value()
 
+
+
+
+
+    def _reset_cost_value(self):
+        self.cost_value.clear()
         for i in range(self.data_height):
             self.cost_value.append(0)
-
 
 
 
@@ -150,36 +157,34 @@ class Game:
 
         if(action == 0) :
             self.now_cost = 0
+            self.cost_value.append(1)
 
         elif(action == 1) :
             self.gameover = False
+            self.cost_value.append(2)
 
         elif(action == 2) :
             self.gameover = True
+            self.start_point = 0
+            self.cost_value.append(3)
+            self._reset_cost_value()
 
 
         reward = 0
         start = 0
 
 
+        state_L = self.data_form.iloc[start: self.start_point + self.data_height, 12:14]
+        state_R = self.data_form.iloc[start: self.start_point + self.data_height, 14:16]
 
 
-        state_L = self.data_form.iloc[start: start + self.data_height, 12:14]
-        state_R = self.data_form.iloc[start: start + self.data_height, 14:16]
 
-
-#        for i in range(self.data_height):
- #           if(action == 0):
-
-        # state, action, reward, next_state, done 을 메모리에 저장
-       #self.cost_df.append(1)
-
-        # 메모리에 50000개 이상의 값이 들어가면 가장 먼저 들어간 것부터 삭제
-        #if len(self.cost_df) > self.data_height:
-         #   del self.cost_df[0]
+        if len(self.cost_value) > self.data_height:
+            del self.cost_value[0]
 
 
         state = pd.concat([state_L, pd.DataFrame(self.cost_value, columns=['cost']), state_R],axis = 1)
 
+        self.start_point = self.start_point + 1
 
         return state, reward, self.gameover

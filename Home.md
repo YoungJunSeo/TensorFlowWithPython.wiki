@@ -105,26 +105,33 @@ import matplotlib.patches as patches
 
 
 class Game:
-    def __init__(self, df, size):
+    def __init__(self, df, width, hight):
         self.df = df
-        self.size = size
+
         self.gameover = False
-        self.data_width = 23
-        self.data_height = 5
+        self.data_width = width
+        self.data_height = hight
         self.start_point = 0
         self.now_data = 0
         self.len_data = len(df)
         self.data_now = pd.DataFrame()
         self.data_form = pd.DataFrame()
         self.data_form = pd.concat([self.data_form, df])
-        self.position = 1
-        self.now_cost = 99
+        self.position = -1
+        self.now_value = -1
+        self.sss_value = -1
+        self.av_value = -1
+        self.a_value = 0
+        self.b_value = 0
+        self.data_offset_flag = -1
+        self.action_state = -1
 
         #self.cost_df = pd.DataFrame(np.full((self.data_height, 1), 0), columns=['cost'])
         self.cost_value = []
         self._reset_cost_value()
 
-
+    def reset(self):
+        print("reset")
 
 
 
@@ -133,58 +140,81 @@ class Game:
         for i in range(self.data_height):
             self.cost_value.append(0)
 
-
-
-    def _get_state(self, start, cost_df):
-
-
-        #state_L = self.data_form.iloc[start: start + self.data_height, 3:14]
-        #state_R = self.data_form.iloc[start: start + self.data_height, 14:25]
-
-        state_L = self.data_form.iloc[start: start + self.data_height, 12:14]
-        state_R = self.data_form.iloc[start: start + self.data_height, 14:16]
-
-        state = pd.concat([state_L, cost_df, state_R],axis = 1)
-
-        #print(state)
-        return state
+    def init_game(self):
+        self._reset_cost_value()
+        self.position = -1
+        self.now_value = -1
+        self.av_value = -1
+        self.a_value = 0
+        self.b_value = 0
+        self.action_state = -1
+        self.sss_value = -1
+        self.data_offset_flag = -1
 
 
 
 
+    def _get_state_random(self, data_offset):
+        if self.data_offset_flag == -1:
+            self.start_point = data_offset
+            self.data_offset_flag = 1
+
+        return self.step(1)
 
     def step(self, action):
+        if(len(self.data_form) <= self.start_point + self.data_height + 2):
+            action = 2
+
+        #self.av_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 0:1])
+        self.b_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 1:2])
+        self.a_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 2:3])
 
         if(action == 0) :
-            self.now_cost = 0
-            self.cost_value.append(1)
-
+            self.gameover = False
+            del self.cost_value[0]
+            self.now_value = self.a_value
         elif(action == 1) :
             self.gameover = False
-            self.cost_value.append(2)
-
-        elif(action == 2) :
+            del self.cost_value[0]
+        elif(action == 2):
             self.gameover = True
             self.start_point = 0
-            self.cost_value.append(3)
-            self._reset_cost_value()
-
-
-        reward = 0
-        start = 0
-
-
-        state_L = self.data_form.iloc[start: self.start_point + self.data_height, 12:14]
-        state_R = self.data_form.iloc[start: self.start_point + self.data_height, 14:16]
-
-
-
-        if len(self.cost_value) > self.data_height:
             del self.cost_value[0]
+            self.sss_value = self.b_value
+
+        if action == 2 and self.now_value == -1:
+            reward = -1000
+        elif self.action_state == action == 0 or self.action_state == action == 2:
+            reward = -1
+        elif self.action_state == action == 1 and self.now_value == -1:
+            reward = self.b_value - self.now_value
+            reward = reward * 0.0001
+        elif self.action_state == action == 1 and self.now_value != -1:
+            reward = 0
+        elif action == 2 and self.now_value != -1:
+            reward = self.sss_value - self.now_value
+            reward = reward * 10
+        else:
+            reward = 0
 
 
-        state = pd.concat([state_L, pd.DataFrame(self.cost_value, columns=['cost']), state_R],axis = 1)
+        reward = float(reward)
+
+        self.action_state = action
+
+        #print("self.b_value = ", self.b_value , "self.a_value = ", self.a_value, " self.now_value = ", self.now_value, "reward = ", reward,"action = ", action)
+        self.cost_value.append(float((self.b_value - self.now_value)/self.av_value)*1000)
+       # print(" self.now_value = ",self.now_value," self.b_value = ",self.b_value," reward = ",reward)
+        state_L = self.data_form.iloc[self.start_point: self.start_point + self.data_height, 14-self.data_width:14]
+        state_R = self.data_form.iloc[self.start_point: self.start_point + self.data_height, 14:14+self.data_width]
+        state_L = pd.DataFrame(np.array(state_L))
+        state_R = pd.DataFrame(np.array(state_R))
+
+        state = np.array(pd.concat([state_L, pd.DataFrame(self.cost_value), state_R],axis=1))
+        state = state.transpose()
+
+        #state = np.reshape(state, (self.data_width, self.data_height))
 
         self.start_point = self.start_point + 1
 
-        return state, reward, self.gameover
+        return state, reward, self.gameover, self.now_value, self.sss_value

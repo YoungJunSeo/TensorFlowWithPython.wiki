@@ -183,7 +183,7 @@ class Game:
             self.sss_value = self.b_value
 
         if action == 2 and self.now_value == -1:
-            reward = -1000
+            reward = -10000
         elif self.action_state == action == 0 or self.action_state == action == 2:
             reward = -1
         elif self.action_state == action == 1 and self.now_value == -1:
@@ -193,7 +193,7 @@ class Game:
             reward = 0
         elif action == 2 and self.now_value != -1:
             reward = self.sss_value - self.now_value
-            reward = reward * 10
+            reward = reward * 1000
         else:
             reward = 0
 

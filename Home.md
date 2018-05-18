@@ -103,11 +103,12 @@ import random
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
+Max_count = 3600
 
 class Game:
     def __init__(self, df, width, hight):
         self.df = df
-
+        self.action_count = 0
         self.gameover = False
         self.data_width = width
         self.data_height = hight
@@ -124,6 +125,7 @@ class Game:
         self.a_value = 0
         self.b_value = 0
         self.data_offset_flag = -1
+        self.bbb_flag = -1
         self.action_state = -1
 
         #self.cost_df = pd.DataFrame(np.full((self.data_height, 1), 0), columns=['cost'])
@@ -150,6 +152,8 @@ class Game:
         self.action_state = -1
         self.sss_value = -1
         self.data_offset_flag = -1
+        self.bbb_flag = -1
+        self.action_count = 0
 
 
 
@@ -162,12 +166,15 @@ class Game:
         return self.step(1)
 
     def step(self, action):
-        if(len(self.data_form) <= self.start_point + self.data_height + 2):
-            action = 2
 
-        #self.av_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 0:1])
+
+        self.av_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 0:1])
         self.b_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 1:2])
         self.a_value = np.array(self.data_form.iloc[self.start_point + self.data_height, 2:3])
+
+        if self.action_count > Max_count:
+            action = 2
+
 
         if(action == 0) :
             self.gameover = False
@@ -182,25 +189,45 @@ class Game:
             del self.cost_value[0]
             self.sss_value = self.b_value
 
+
         if action == 2 and self.now_value == -1:
-            reward = -10000
+            reward = -1000
+            if self.bbb_flag != 1:
+                reward = -2000
+            #print("self.now_value = ", self.now_value, "action = ", action )
+        elif self.bbb_flag == 1 and action == 0 and self.now_value != -1:
+            reward = -1000
+            #print("self.now_value = ", self.now_value, "action = ", action)
         elif self.action_state == action == 0 or self.action_state == action == 2:
             reward = -1
         elif self.action_state == action == 1 and self.now_value == -1:
             reward = self.b_value - self.now_value
-            reward = reward * 0.0001
+            reward = (reward / self.av_value)
+            reward = reward - 0.00001 * self.action_count
         elif self.action_state == action == 1 and self.now_value != -1:
-            reward = 0
+            reward = -0.00001 * self.action_count
         elif action == 2 and self.now_value != -1:
-            reward = self.sss_value - self.now_value
-            reward = reward * 1000
+            reward = ((self.sss_value - self.now_value) - (self.av_value * 0.001)) / self.av_value
+            reward = reward * 100000
         else:
             reward = 0
+
+        if(len(self.data_form) <= self.start_point + self.data_height + 100):
+            action = 2
+            self.gameover = True
+
+
+        if self.action_count > Max_count:
+            action = 2
+            reward = reward + -1000
+
 
 
         reward = float(reward)
 
         self.action_state = action
+        if action == 0:
+            self.bbb_flag = 1
 
         #print("self.b_value = ", self.b_value , "self.a_value = ", self.a_value, " self.now_value = ", self.now_value, "reward = ", reward,"action = ", action)
         self.cost_value.append(float((self.b_value - self.now_value)/self.av_value)*1000)
@@ -216,5 +243,6 @@ class Game:
         #state = np.reshape(state, (self.data_width, self.data_height))
 
         self.start_point = self.start_point + 1
+        self.action_count = self.action_count + 1
 
         return state, reward, self.gameover, self.now_value, self.sss_value

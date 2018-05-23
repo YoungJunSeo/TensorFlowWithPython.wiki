@@ -98,3 +98,13 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
+            model = tf.layers.conv2d(self.input_X, 16, [3, 3], padding='same', activation=tf.nn.relu)
+            model = tf.layers.conv2d(model, 32, [3, 3], padding='same', activation=tf.nn.relu)
+            model = tf.layers.conv2d(model, 64, [3, 3], padding='same', activation=tf.nn.relu)
+            model = tf.layers.conv2d(model, 64, [3, 3], padding='same', activation=tf.nn.relu)
+            model = tf.contrib.layers.flatten(model)
+            dense1 = tf.layers.dense(model, 512, activation=tf.nn.relu)
+            dense2 = tf.layers.dense(dense1, 1024, activation=tf.nn.relu)
+            dense3 = tf.layers.dense(dense2, 4096, activation=tf.nn.relu)
+            dense4 = tf.layers.dense(dense3, 1024, activation=tf.nn.relu)
+            dense5 = tf.layers.dense(dense4, 512, activation=tf.nn.relu)

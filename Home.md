@@ -1,3 +1,5 @@
+https://blog.naver.com/kimsjpk
+
 https://keon.io/deep-q-learning/
 
 http://ishuca.tistory.com/400

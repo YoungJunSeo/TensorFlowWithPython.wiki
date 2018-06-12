@@ -100,24 +100,4 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
-    def _build_net(self, scope):
-        w_init = tf.random_normal_initializer(0., .1)
-
-        with tf.variable_scope('critic'):
-            cell_size = 64
-            s = tf.expand_dims(self.s, axis=1,name='timely_input')  # [time_step, feature] => [time_step, batch, feature]
-            rnn_cell = tf.nn.rnn_cell.BasicLSTMCell(cell_size)
-            self.init_state = rnn_cell.zero_state(batch_size=1, dtype=tf.float32)
-            outputs, self.final_state = tf.nn.dynamic_rnn(cell=rnn_cell, inputs=s, initial_state=self.init_state, time_major=True)
-            cell_out = tf.reshape(outputs, [-1, cell_size], name='flatten_rnn_outputs')  # joined state representation
-            l_c = tf.layers.dense(cell_out, 100, tf.nn.relu6, kernel_initializer=w_init, name='lc')
-            l_c1 = tf.layers.dense(l_c, 200, tf.nn.relu6, kernel_initializer=w_init, name='lc1')
-            v = tf.layers.dense(l_c1, 1, kernel_initializer=w_init, name='v')  # state value
-        with tf.variable_scope('actor'):
-            cell_out = tf.stop_gradient(cell_out, name='c_cell_out')
-            l_a = tf.layers.dense(cell_out, 200, tf.nn.relu6, kernel_initializer=w_init, name='la')
-            l_a1 = tf.layers.dense(l_a, 400, tf.nn.relu6, kernel_initializer=w_init, name='la1')
-            a_prob = tf.layers.dense(l_a1, N_A, tf.nn.softmax, kernel_initializer=w_init, name='ap')
-        a_params = tf.get_collection(tf.GraphKeys.TRAINABLE_VARIABLES, scope=scope + '/actor')
-        c_params = tf.get_collection(tf.GraphKeys.TRAINABLE_VARIABLES, scope=scope + '/critic')
-        return a_prob, v, a_params, c_params
+   

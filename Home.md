@@ -136,10 +136,10 @@ N_WORKERS = multiprocessing.cpu_count()
 MAX_GLOBAL_EP = 200000
 GLOBAL_NET_SCOPE = 'Global_Net'
 UPDATE_GLOBAL_ITER = 10
-GAMMA = 0.99
+GAMMA = 0.95
 ENTROPY_BETA = 0.001
-LR_A = 0.0000025    # learning rate for actor
-LR_C = 0.000025    # learning rate for critic
+LR_A = 0.000001    # learning rate for actor
+LR_C = 0.00001    # learning rate for critic
 GLOBAL_RUNNING_R = []
 GLOBAL_EP = 0
 
@@ -198,7 +198,7 @@ class ACNet(object):
         w_init = tf.random_normal_initializer(0., .1)
 
         with tf.variable_scope('critic'):
-            cell_size = 128
+            cell_size = 256
             s = tf.expand_dims(self.s, axis=1,
                                name='timely_input')  # [time_step, feature] => [time_step, batch, feature]
             rnn_cell = tf.nn.rnn_cell.BasicLSTMCell(cell_size)
@@ -206,11 +206,11 @@ class ACNet(object):
             outputs, self.final_state = tf.nn.dynamic_rnn(cell=rnn_cell, inputs=s, initial_state=self.init_state,
                                                           time_major=True)
             cell_out = tf.reshape(outputs, [-1, cell_size], name='flatten_rnn_outputs')  # joined state representation
-            l_c = tf.layers.dense(cell_out, 100, tf.nn.relu6, kernel_initializer=w_init, name='lc')
+            l_c = tf.layers.dense(cell_out, 200, tf.nn.relu6, kernel_initializer=w_init, name='lc')
             v = tf.layers.dense(l_c, 1, kernel_initializer=w_init, name='v')  # state value
         with tf.variable_scope('actor'):
             cell_out = tf.stop_gradient(cell_out, name='c_cell_out')
-            l_a = tf.layers.dense(cell_out, 200, tf.nn.relu6, kernel_initializer=w_init, name='la')
+            l_a = tf.layers.dense(cell_out, 400, tf.nn.relu6, kernel_initializer=w_init, name='la')
             a_prob = tf.layers.dense(l_a, N_A, tf.nn.softmax, kernel_initializer=w_init, name='ap')
         a_params = tf.get_collection(tf.GraphKeys.TRAINABLE_VARIABLES, scope=scope + '/actor')
         c_params = tf.get_collection(tf.GraphKeys.TRAINABLE_VARIABLES, scope=scope + '/critic')
@@ -264,7 +264,6 @@ class Worker(object):
                 if a == 2:
                     action3_count = action3_count + 1
 
-                if done: r = -5
                 ep_r += r
                 buffer_s.append(s)
                 buffer_a.append(a)

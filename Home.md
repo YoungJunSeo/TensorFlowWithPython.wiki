@@ -103,3 +103,5 @@ http://holehouse.org/mlclass/
 
 >>>>>>>>>>
    
+            a_prob = tf.clip_by_value(a_prob, 0, 2)
+self.X = tf.reshape(self.s, shape=[-1, N_S, DATA_HIGHT, 1])

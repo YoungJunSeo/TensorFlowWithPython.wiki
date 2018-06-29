@@ -1,3 +1,5 @@
+http://bcho.tistory.com/1197?category=555440
+
 https://shalabhsingh.github.io/Deep-RL-Flappy-Bird/
 
 https://blog.naver.com/kimsjpk

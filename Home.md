@@ -1,3 +1,5 @@
+RuntimeWarning: invalid value encountered in less   p=prob_weights.ravel())
+
 https://ratsgo.github.io/blog/categories/
 
 http://bcho.tistory.com/1197?category=555440

@@ -1,5 +1,7 @@
 RuntimeWarning: invalid value encountered in less   p=prob_weights.ravel())
 
+https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world
+
 https://ratsgo.github.io/blog/categories/
 
 http://bcho.tistory.com/1197?category=555440

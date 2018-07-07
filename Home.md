@@ -1,3 +1,6 @@
+https://tensorflowkorea.gitbooks.io/tensorflow-kr/
+
+
 RuntimeWarning: invalid value encountered in less   p=prob_weights.ravel())
 
 https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world

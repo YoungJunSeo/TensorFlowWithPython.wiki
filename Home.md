@@ -1,3 +1,9 @@
+https://qiita.com/jiji_platform/items/268377c542706e6f44b1
+
+
+http://www.makewith.co/page/project/979/story/2263/
+
+
 https://tensorflowkorea.gitbooks.io/tensorflow-kr/
 
 

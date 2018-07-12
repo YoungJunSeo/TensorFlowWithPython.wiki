@@ -1,3 +1,5 @@
+http://aidev.co.kr/
+
 https://www.edwith.org/bayesiandeeplearning/lecture/24678/
 
 

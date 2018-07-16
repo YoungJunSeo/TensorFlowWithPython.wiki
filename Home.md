@@ -19,6 +19,8 @@ https://tensorflowkorea.gitbooks.io/tensorflow-kr/
 
 
 RuntimeWarning: invalid value encountered in less   p=prob_weights.ravel())
+>>> self.log_policy = tf.log(tf.clip_by_value(self.policy, 1e-20, 1.0)) 
+
 
 https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world
 

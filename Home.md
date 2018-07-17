@@ -1,3 +1,5 @@
+https://medium.com/@erikhallstrm/using-the-tensorflow-multilayered-lstm-api-f6e7da7bbe40
+
 https://tutorialedge.net/python/create-rest-api-python-aiohttp/
 
 http://hugrypiggykim.com/2016/08/26/python-postgresql-django-rest-tensorflow-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B0%9C%EB%B0%9C3/

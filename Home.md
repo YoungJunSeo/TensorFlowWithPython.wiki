@@ -1,3 +1,5 @@
+https://steelkiwi.com/blog/an-example-of-a-simple-chat-written-in-aiohttp/
+
 https://natureofcode.com/book/chapter-9-the-evolution-of-code/
 
 https://medium.com/@erikhallstrm/using-the-tensorflow-multilayered-lstm-api-f6e7da7bbe40

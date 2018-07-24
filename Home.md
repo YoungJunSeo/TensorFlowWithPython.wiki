@@ -1,3 +1,5 @@
+https://blog.naver.com/townpharm/220959370280
+
 https://steelkiwi.com/blog/an-example-of-a-simple-chat-written-in-aiohttp/
 
 https://natureofcode.com/book/chapter-9-the-evolution-of-code/

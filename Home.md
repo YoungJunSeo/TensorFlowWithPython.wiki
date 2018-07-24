@@ -140,4 +140,6 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
- 
+     def reset_start_point(self,data_offset):
+        self.start_point = data_offset
+        #print("start_point = ", self.start_point)

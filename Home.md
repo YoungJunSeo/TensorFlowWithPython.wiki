@@ -1,3 +1,5 @@
+http://goodtogreate.tistory.com/entry/%ED%95%99%EC%8A%B5-%EB%AA%A8%EB%8D%B8%EC%9D%98-%EC%9E%AC%EC%82%AC%EC%9A%A9-Transfer-Learning?category=620143
+
 http://goodtogreate.tistory.com/entry/Saving-and-Restoring
 
 http://eyeofneedle.tistory.com/24

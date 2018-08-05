@@ -1,3 +1,5 @@
+https://media.readthedocs.org/pdf/filterpy/latest/filterpy.pdf
+
 https://share.cocalc.com/share/7557a5ac1c870f1ec8f01271959b16b49df9d087/Kalman-and-Bayesian-Filters-in-Python/08-Designing-Kalman-Filters.ipynb?viewer=share
 
 http://eyeofneedle.tistory.com/category/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%20%EA%B9%8A%EC%9D%B4%20%ED%8C%8C%EA%B8%B0

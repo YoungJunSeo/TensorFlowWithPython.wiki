@@ -171,6 +171,8 @@ class Kalman:
     from filterpy.common import Q_discrete_white_noise
     f.Q = Q_discrete_white_noise(dim=3, dt=0.01, var=0.1)
 
+
+
 kal = Kalman()
 
 value = []
@@ -180,9 +182,11 @@ X2 = []
 base = []
 count = []
 sum_value = []
+sum_value2 = []
 num = 0
 first = 0
 sum_low_pass = 0
+sum_low_pass2 = 0
 with open('A_rawdata_Action.csv', newline='') as csvfile:
     spamreader = csv.reader(csvfile, delimiter=',', quotechar='|')
     for row in spamreader:
@@ -198,18 +202,20 @@ with open('A_rawdata_Action.csv', newline='') as csvfile:
         if sum_low_pass == 0:
             sum_low_pass = kal.f.x[1]
 
-        if kal.f.x[1] < 0.1 and num > 0:
+        if kal.f.x[1] < 0.1 and num > 50000:
             X0.append(kal.f.x[0])
             X1.append(kal.f.x[1])
             X2.append(kal.f.x[2])
-            sum_low_pass = (sum_low_pass ) + (kal.f.x[2] * 0.01 )
+            sum_low_pass = (sum_low_pass ) + (kal.f.x[1] * 0.001)
+            sum_low_pass2 = (sum_low_pass2) + (kal.f.x[2] * 0.01)
             #sum_low_pass = (sum_low_pass) + (kal.f.x[1])
             value.append(float(row[3]))
             base.append(cTrade)
             count.append(num)
             sum_value.append(sum_low_pass)
+            sum_value2.append(sum_low_pass2)
 
-            if num > 40000:
+            if num > 120000:
                 break
 
         num = num + 1
@@ -220,14 +226,19 @@ plt.plot(count, value, 'b--')
 plt.grid(True)
 
 plt.subplot(312)
-plt.plot(count, base, 'r--', count, X0, 'g--')
+plt.plot(count, X0, 'r--', count, X1, 'g--')
 plt.grid(True)
 
 plt.subplot(313)
-#plt.plot(count, X1, 'b--',count, sum_value, 'r--')
-plt.plot(count, sum_value, 'r--')
+plt.plot(count, sum_value, 'b--',count, sum_value2, 'r--')
+#plt.plot(count, X1, 'r--')
 plt.grid(True)
 plt.show()
+
+
+
+
+
 
 
 

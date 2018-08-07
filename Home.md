@@ -152,6 +152,86 @@ http://holehouse.org/mlclass/
 
 
 >>>>>>>>>>
-     def reset_start_point(self,data_offset):
-        self.start_point = data_offset
-        #print("start_point = ", self.start_point)
+from filterpy.kalman import KalmanFilter
+import numpy as np
+import matplotlib.pyplot as plt
+import csv
+
+class Kalman:
+    f = KalmanFilter(dim_x=3, dim_z=1)
+
+    f.x = np.array([[0.], [0.], [0.]])
+    f.F = np.array([[1., 1., 1.], [0., 1., 1.], [0., 0., 1.]])
+    f.H = np.array([[1., 0., 0.]])
+    f.P *= 1000.
+    f.P = np.array([[1000., 0., 0.], [0., 1000., 0.], [0., 0., 1000.]])
+    f.R = 1
+    f.R = np.array([[1.]])
+
+    from filterpy.common import Q_discrete_white_noise
+    f.Q = Q_discrete_white_noise(dim=3, dt=0.01, var=0.1)
+
+kal = Kalman()
+
+value = []
+X0 = []
+X1 = []
+X2 = []
+base = []
+count = []
+sum_value = []
+num = 0
+first = 0
+sum_low_pass = 0
+with open('A_rawdata_Action.csv', newline='') as csvfile:
+    spamreader = csv.reader(csvfile, delimiter=',', quotechar='|')
+    for row in spamreader:
+        if first == 0:
+            first = float(row[30])
+
+
+        cTrade = float(row[30]) - first
+
+        kal.f.predict()
+        kal.f.update(cTrade)
+
+        if sum_low_pass == 0:
+            sum_low_pass = kal.f.x[1]
+
+        if kal.f.x[1] < 0.1 and num > 0:
+            X0.append(kal.f.x[0])
+            X1.append(kal.f.x[1])
+            X2.append(kal.f.x[2])
+            sum_low_pass = (sum_low_pass ) + (kal.f.x[2] * 0.01 )
+            #sum_low_pass = (sum_low_pass) + (kal.f.x[1])
+            value.append(float(row[3]))
+            base.append(cTrade)
+            count.append(num)
+            sum_value.append(sum_low_pass)
+
+            if num > 40000:
+                break
+
+        num = num + 1
+
+plt.figure(1)
+plt.subplot(311)
+plt.plot(count, value, 'b--')
+plt.grid(True)
+
+plt.subplot(312)
+plt.plot(count, base, 'r--', count, X0, 'g--')
+plt.grid(True)
+
+plt.subplot(313)
+#plt.plot(count, X1, 'b--',count, sum_value, 'r--')
+plt.plot(count, sum_value, 'r--')
+plt.grid(True)
+plt.show()
+
+
+
+
+
+
+

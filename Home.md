@@ -156,11 +156,40 @@ http://holehouse.org/mlclass/
 
 >>>>>>>>>>
 
+from datetime import timezone, timedelta, datetime
+import time
 
-import subprocess
+timestamp = time.time()
+print("# timestamp를 찍어본다.")
+print("time.time() => %f \n" % timestamp)
 
-subprocess.call(" python Runner.py 1", shell=True)
+print("# timestamp를 datetime으로 변환한다.")
+print("# 이 짓은 dt = datetime.now() 또는 dt = datetime.utcnow() 랑 똑같다.")
+print("# 이경우 로컬 시간으로 출력 되긴 하는데 타임존 정보는 없다.")
+dt = datetime.fromtimestamp(timestamp)
+print("datetime.fromtimestamp(timestamp) => %s \n" % dt)
 
+print("# datetime 생성시 timezone 정보를 넣어주면 timestamp를 해당 타임존에 맞는 시간으로 변환해 준다.")
+print("# 이 짓은 dt = datetime.now(tz)랑 똑같다.")
+utc_timezone = timezone.utc
+dt_utc = datetime.fromtimestamp(timestamp, utc_timezone)
+print("datetime.fromtimestamp(timestamp, utc_timezone) => %s " % dt_utc)
+tz = timezone(timedelta(hours=9))
+dt_9 = datetime.fromtimestamp(timestamp, tz)
+print("datetime.fromtimestamp(timestamp, 9_timezone) => %s \n" % dt_9)
+
+print("# 어쨋든 타임존 설정이 되어있는 datetime의 경우 쉽게 로컬 타임존을 찍을 수 있다.")
+dttz = dt_utc = datetime.fromtimestamp(timestamp, timezone.utc)
+print("datetime.astimezone() => %s \n" % dttz.astimezone())
+
+print("# 결론 : datetime 생성시에 timezone 넣는걸 습관 화 하면 timezone 변환은 astimezone()으로 쉽게 사용할 수 있다.")
+dt = datetime.now(timezone.utc)
+print("dt = datetime.now(timezone.utc) => %s" % dt)
+print("dt.astimezone() => %s" % dt.astimezone())
+tz = timezone(timedelta(hours=7))
+print("dt.astimezone(7_timezone) => %s" % dt.astimezone(tz))
+
+>>>>
 
 
 

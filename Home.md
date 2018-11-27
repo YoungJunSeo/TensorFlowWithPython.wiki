@@ -1,3 +1,5 @@
+https://m.blog.naver.com/wideeyed/221160038616
+
 
 https://gitlab.cs.washington.edu/xkcd/deeprl-tetris
 

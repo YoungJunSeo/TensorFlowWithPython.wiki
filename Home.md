@@ -1,5 +1,9 @@
-https://m.blog.naver.com/wideeyed/221160038616
 
+https://medium.com/apache-mxnet/accelerating-deep-learning-on-cpu-with-intel-mkl-dnn-a9b294fb0b9
+
+pip install —-pre mxnet-mkl
+
+https://m.blog.naver.com/wideeyed/221160038616
 
 https://gitlab.cs.washington.edu/xkcd/deeprl-tetris
 

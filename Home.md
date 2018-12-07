@@ -1,4 +1,3 @@
-ERD5APZBD3KP5RZBH2HJYXETFBQ6JG6O45KX7X7YBEMYCW6DOKSE4HICB3QFGCLN
 
 https://medium.com/apache-mxnet/accelerating-deep-learning-on-cpu-with-intel-mkl-dnn-a9b294fb0b9
 

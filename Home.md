@@ -1,4 +1,6 @@
 
+MXW5WHNK5ZTLVBKW4Y7ADWBCP4SO7WNAWO6VCGMQLSTYD2FKII635JWUBFU7QS6M
+
 https://medium.com/apache-mxnet/accelerating-deep-learning-on-cpu-with-intel-mkl-dnn-a9b294fb0b9
 
 pip install —-pre mxnet-mkl

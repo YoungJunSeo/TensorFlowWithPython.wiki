@@ -219,8 +219,7 @@ import subprocess
 
 def autorun():
     app = application.Application()
-    app.start("C:\CREON\STARTER\coStarter.exe //prj:cp /id:radan01 /pwd:jazz0411 /pwdcert:jazz041100$ /autostart")
-
+  
 autorun()
 
 time.sleep(30)

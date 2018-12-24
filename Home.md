@@ -213,5 +213,25 @@ print("dt.astimezone(7_timezone) => %s" % dt.astimezone(tz))
 >>>>
 
 
+from pywinauto import application
+import time
+import subprocess
+
+def autorun():
+    app = application.Application()
+    app.start("C:\CREON\STARTER\coStarter.exe //prj:cp /id:radan01 /pwd:jazz0411 /pwdcert:jazz041100$ /autostart")
+
+autorun()
+
+time.sleep(30)
+
+def run_Creon_Server():
+    state = subprocess.call(" python Creon_Server.py 1", shell=True)
+    return state
+
+while run_Creon_Server() != 0 :
+    time.sleep(2)
+    print("Process finish state ")
+
 
 

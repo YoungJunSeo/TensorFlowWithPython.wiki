@@ -1,5 +1,8 @@
 <Anaconda install>
 
+https://repo.continuum.io/archive/index.html
+
+
 conda update -n base conda
 conda update --all
 conda install tensorflow-gpu

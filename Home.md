@@ -1,5 +1,7 @@
 https://sp-prd-ew1-emr.s3-eu-west-1.amazonaws.com/1906/WIFI/INC-WL-RESIZE/WIFI-00.00-COV/WLO.00.00.COV29.gz
 
+http://sp-prd-ew1-emr.s3-eu-west-1.amazonaws.com/1906/WIFI/INC-WL-RESIZE/WIFI-00.00-COV/WLO.00.00.COV29.gz
+
 <Anaconda install>
 
 https://repo.continuum.io/archive/index.html

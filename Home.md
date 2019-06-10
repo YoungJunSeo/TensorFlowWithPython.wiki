@@ -1,3 +1,6 @@
+https://www.tensorflow.org/guide/graphs
+
+
 https://excelsior-cjh.tistory.com/179
 
 

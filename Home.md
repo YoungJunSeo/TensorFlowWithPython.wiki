@@ -1,3 +1,5 @@
+https://excelsior-cjh.tistory.com/179
+
 
 https://goodtogreate.tistory.com/entry/%ED%95%99%EC%8A%B5-%EB%AA%A8%EB%8D%B8%EC%9D%98-%EC%9E%AC%EC%82%AC%EC%9A%A9-Transfer-Learning
 

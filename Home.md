@@ -1,3 +1,5 @@
+https://stackoverflow.com/questions/37596333/tensorflow-store-training-data-on-gpu-memory
+
 https://github.com/tensorflow/tensorflow/blob/master/tensorflow/tools/graph_transforms/README.md
 
 https://medium.com/tensorflow/introducing-tensorflow-data-validation-data-understanding-validation-and-monitoring-at-scale-d38e3952c2f0

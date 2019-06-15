@@ -1,3 +1,5 @@
+https://bretahajek.com/2017/04/importing-multiple-tensorflow-models-graphs/
+
 https://stackoverflow.com/questions/37596333/tensorflow-store-training-data-on-gpu-memory
 
 https://github.com/tensorflow/tensorflow/blob/master/tensorflow/tools/graph_transforms/README.md

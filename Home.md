@@ -1,3 +1,5 @@
+http://spinningup.openai.com/en/latest/
+
 https://medium.com/@chingxi720/tensorflow-sessions-and-graphs-426e5f3f82ba
 
 https://github.com/Achronus/Machine-Learning-101

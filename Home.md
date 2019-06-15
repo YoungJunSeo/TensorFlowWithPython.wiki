@@ -1,3 +1,5 @@
+https://medium.com/@chingxi720/tensorflow-sessions-and-graphs-426e5f3f82ba
+
 https://github.com/Achronus/Machine-Learning-101
 
 https://naifmehanna.com/2019-02-27-scaling-a3c-multiple-machines-tensorflowjs/

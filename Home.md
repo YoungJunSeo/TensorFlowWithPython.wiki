@@ -1,3 +1,5 @@
+https://naifmehanna.com/2019-02-27-scaling-a3c-multiple-machines-tensorflowjs/
+
 https://engineering.taboola.com/deep-multi-task-learning-3-lessons-learned/
 
 https://engineering.taboola.com/more-than-one-graph-code-reuse-in-tensorflow/

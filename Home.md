@@ -1,3 +1,5 @@
+https://engineering.taboola.com/more-than-one-graph-code-reuse-in-tensorflow/
+
 https://bretahajek.com/2017/04/importing-multiple-tensorflow-models-graphs/
 
 https://stackoverflow.com/questions/37596333/tensorflow-store-training-data-on-gpu-memory

@@ -1,3 +1,5 @@
+https://excelsior-cjh.tistory.com/161
+
 https://ishuca.tistory.com/category/Hvass-Lab%20:%20TensorFlow%20Tutorials?page=2
 
 http://spinningup.openai.com/en/latest/

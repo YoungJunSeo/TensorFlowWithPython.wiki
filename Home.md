@@ -1,3 +1,5 @@
+https://ishuca.tistory.com/category/Hvass-Lab%20:%20TensorFlow%20Tutorials?page=2
+
 http://spinningup.openai.com/en/latest/
 
 https://medium.com/@chingxi720/tensorflow-sessions-and-graphs-426e5f3f82ba

@@ -1,3 +1,5 @@
+https://github.com/leejaymin/TensorFlowLecture
+
 https://excelsior-cjh.tistory.com/176?category=940399
 
 https://excelsior-cjh.tistory.com/161

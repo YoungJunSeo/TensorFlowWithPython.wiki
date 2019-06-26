@@ -1,3 +1,5 @@
+https://ai.googleblog.com/2019/01/soft-actor-critic-deep-reinforcement.html
+
 https://towardsdatascience.com/learning-to-drive-smoothly-in-minutes-450a7cdb35f4
 
 https://github.com/leejaymin/TensorFlowLecture

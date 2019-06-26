@@ -1,3 +1,5 @@
+https://towardsdatascience.com/learning-to-drive-smoothly-in-minutes-450a7cdb35f4
+
 https://github.com/leejaymin/TensorFlowLecture
 
 https://excelsior-cjh.tistory.com/176?category=940399

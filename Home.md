@@ -1,3 +1,5 @@
+https://github.com/p-christ/Deep-Reinforcement-Learning-Algorithms-with-PyTorch/blob/master/agents/actor_critic_agents/SAC_Discrete.py
+
 https://spinningup.openai.com/en/latest/algorithms/sac.html#background
 
 https://ai.googleblog.com/2019/01/soft-actor-critic-deep-reinforcement.html

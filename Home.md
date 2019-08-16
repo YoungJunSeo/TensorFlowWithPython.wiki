@@ -1,3 +1,20 @@
+
+            start_value = self.b_value
+            after_value = start_value
+            after_start_point = self.start_point
+
+
+            while start_value == after_value:
+                after_value = np.array(self.data_form.iloc[after_start_point + 1, 1:2])
+                after_start_point = after_start_point + 1
+
+            # print(" after_start_point = ", after_start_point, "start_value = ", start_value," after_value = ", after_value, " diff = ",after_value - start_value)
+
+            reward = ((self.sss_value - (self.now_value)-(after_value - start_value))) / self.av_value
+            reward = reward * 100000000 * self.attack_count
+
+
+
 https://medium.com/greedygame-engineering/an-elegant-way-to-run-periodic-tasks-in-python-61b7c477b679
 
 
